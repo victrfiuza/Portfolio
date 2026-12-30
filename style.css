@@ -32,7 +32,7 @@ h2{ font-size: clamp(2.2rem, 4.4vw, 3.6rem); }
 h3{ font-size: 19px; font-weight: 500; }
 :focus-visible{ outline: 3px solid #8e8e93; outline-offset: 3px; }
 
-/* Menu */
+/* Menu: transparente em cima da foto, preto depois que rola */
 header{
     position: fixed;
     top: 0;
@@ -48,7 +48,7 @@ header{
 }
 header.rolou{ background: var(--preto); color: var(--branco); }
 .logo{ font-size: 21px; font-weight: 700; text-decoration: none; }
-.navlist{ display: flex; gap: 26px; }
+.navlist{ display: flex; gap: 26px; color: var(--branco); }
 .navlist a{
     display: block;
     padding: 8px 0;
@@ -58,7 +58,7 @@ header.rolou{ background: var(--preto); color: var(--branco); }
     border-bottom: 2px solid transparent;
     transition: border-color .3s;
 }
-.navlist a:hover{ border-color: currentColor; }
+.navlist a:hover{ border-color: var(--branco); }
 #menu-icon{
     display: none;
     height: 44px;
@@ -73,21 +73,47 @@ header.rolou{ background: var(--preto); color: var(--branco); }
     cursor: pointer;
 }
 
-/* Home */
+/* Home: texto na metade esquerda, foto na metade direita até o topo */
 section{ padding: 110px var(--lado); }
 .home{
-    display: flex;
-    align-items: center;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     min-height: 100vh;
+    padding: 0;
 }
-.home h1{ font-size: clamp(3rem, 9vw, 9rem); margin-bottom: 18px; }
-.home h5{ font-size: 23px; font-weight: 500; color: var(--cinza); margin-bottom: 28px; }
+.home-text{
+    align-self: center;
+    padding: var(--menu) 12% 40px;
+}
+.home-text h1{ font-size: clamp(3rem, 6.2vw, 6.4rem); line-height: .98; margin-bottom: 18px; }
+.home-text h5{ font-size: 23px; font-weight: 500; color: var(--cinza); margin-bottom: 28px; }
+.home-text p{ max-width: 430px; margin-bottom: 14px; }
+.home-img{ position: relative; overflow: hidden; }
+.home-img img{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    filter: grayscale(1) contrast(.82) brightness(1.2);
+}
+/* sombra leve para o menu ficar legível em cima da foto */
+.home-img::after{
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 170px;
+    background: linear-gradient(#161617b3, #16161700);
+}
 .botao{
     display: inline-block;
+    margin-top: 20px;
     padding: 11px 24px;
     border: 1px solid var(--preto);
     border-radius: 26px;
+    font: inherit;
     font-weight: 500;
+    cursor: pointer;
     text-decoration: none;
     color: var(--branco);
     background: var(--preto);
@@ -106,11 +132,48 @@ section{ padding: 110px var(--lado); }
 .sobre h3{ margin-bottom: 10px; color: #a1a1a6; }
 .sobre p{ margin-bottom: 18px; font-size: 21px; }
 
+/* Experiência */
+.empregos{ max-width: 1100px; margin: 0 auto; }
+.empregos li{
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 24px;
+    padding: 34px 0;
+    border-top: 1px solid var(--linha);
+}
+.empregos .ano, .empregos small{ color: var(--cinza); }
+.empregos h3{ font-size: 30px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; }
+.empregos h4{ margin: 4px 0 14px; font-weight: 500; }
+.empregos p{ margin-bottom: 10px; }
+.empregos small{ font-size: 16px; }
+
 /* Projetos */
-#formacao{ scroll-margin-top: 44px; }
+#projetos{ padding-top: 0; }
+#projetos, #formacao{ scroll-margin-top: 44px; }
 .heading{ max-width: 1100px; margin: 0 auto 44px; }
 .heading h3{ margin-bottom: 8px; color: var(--cinza); }
-/* Formação e contato */
+.projetos-content{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.col{
+    display: flex;
+    flex-direction: column;
+    min-height: 300px;
+    padding: 34px;
+    border-radius: 22px;
+    text-decoration: none;
+    background: var(--cinza-claro);
+    transition: background .3s, color .3s;
+}
+.col:hover{ color: var(--branco); background: var(--preto); }
+.col h3{ font-size: 32px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 10px; }
+.col span{ margin-top: auto; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Listas de certificações e contato */
 .certificacoes{ padding-top: 0; }
 .lista{ max-width: 1100px; margin: 0 auto; }
 .lista li{
@@ -133,6 +196,7 @@ footer{ padding: 0 var(--lado) 40px; text-align: center; font-size: 16px; color:
 
 @media (max-width: 1180px){
     #menu-icon{ display: block; }
+    .home-img img{ object-position: center; }
     .navlist{
         display: none;
         position: absolute;
@@ -140,7 +204,6 @@ footer{ padding: 0 var(--lado) 40px; text-align: center; font-size: 16px; color:
         left: 0;
         right: 0;
         padding: 10px var(--lado) 24px;
-        color: var(--branco);
         background: var(--preto);
     }
     .navlist.active{ display: block; }
@@ -150,9 +213,17 @@ footer{ padding: 0 var(--lado) 40px; text-align: center; font-size: 16px; color:
 @media (max-width: 760px){
     :root{ --menu: 64px; }
     section{ padding: 72px var(--lado); }
-    .sobre{ grid-template-columns: 1fr; }
+    .home, .sobre, .projetos-content{ grid-template-columns: 1fr; }
+    .home{ min-height: 0; padding: 0; }
+    /* no celular a foto vem primeiro, com o menu por cima */
+    .home-img{ order: -1; aspect-ratio: 1; }
+    .home-text{ padding: 36px var(--lado) 64px; }
+    .logo{ color: var(--branco); }
     .sobre{ gap: 20px; }
+    .empregos li{ grid-template-columns: 1fr; gap: 6px; }
+    .empregos h3{ font-size: 26px; }
     .sobre p{ font-size: 18px; }
+    .col{ min-height: 230px; padding: 26px; }
     .lista b{ font-size: 18px; }
 }
 @media (prefers-reduced-motion: reduce){

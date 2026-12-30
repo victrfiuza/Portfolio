@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>.victor</title>
-    <meta name="description" content="Portfólio de Victor Fiuza, desenvolvedor.">
+    <meta name="description" content="Portfólio de Victor Fiuza, desenvolvedor Full Stack: C#, .NET, React e TypeScript.">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -15,6 +15,7 @@
         <ul class="navlist">
             <li><a href="#home">Home</a></li>
             <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#experiencia">Experiência</a></li>
             <li><a href="#projetos">Projetos</a></li>
             <li><a href="#formacao">Formação</a></li>
             <li><a href="#contato">Contato</a></li>
@@ -25,8 +26,12 @@
     <section class="home" id="home">
         <div class="home-text">
             <h1>Victor Fiuza</h1>
-            <h5>Desenvolvedor</h5>
+            <h5>Desenvolvedor Full Stack</h5>
+            <p>Trabalho com C#, .NET, React e TypeScript.</p>
             <a class="botao" href="https://github.com/victrfiuza" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <div class="home-img">
+            <img src="img/eu.jpg" alt="Foto de Victor Fiuza">
         </div>
     </section>
 
@@ -37,25 +42,82 @@
             <h2>Eu sou o Victor</h2>
         </div>
         <div>
-            <p>Em busca da primeira oportunidade como desenvolvedor.</p>
+            <p>Sou formado em Análise e Desenvolvimento de Sistemas pela UNISINOS. Passei pela Nelogica investigando incidentes em sistemas do mercado financeiro e, desde 2024, trabalho como Full Stack.</p>
+            <p>Hoje estou na Processor, em um ecossistema com cerca de 60 microsserviços.</p>
+            <p>Nas horas vagas, jogo no PC e no PS5 e mexo com hardware.</p>
         </div>
+    </section>
+
+    <!-- Experiência -->
+    <section id="experiencia">
+        <div class="heading">
+            <h3>Experiência</h3>
+            <h2>Por onde eu passei</h2>
+        </div>
+        <ul class="empregos">
+            <li>
+                <span class="ano">2025 até hoje</span>
+                <div>
+                    <h3>Processor</h3>
+                    <h4>Desenvolvedor Full Stack</h4>
+                    <p>Desenvolvo e mantenho APIs, interfaces e microsserviços, com testes, code review e investigação de incidentes em produção.</p>
+                    <p><b>Conduzi do zero a migração de uma integração com a OpenAI para o Amazon Bedrock.</b></p>
+                    <small>C#, .NET Core, React, TypeScript, SQL Server, AWS, Azure</small>
+                </div>
+            </li>
+            <li>
+                <span class="ano">2024 a 2025</span>
+                <div>
+                    <h3>Sentinela Security Intelligence</h3>
+                    <h4>Desenvolvedor Full Stack</h4>
+                    <p>Trabalhei do front-end ao back-end em uma aplicação web de segurança: refatorei a arquitetura com SOLID, criei APIs e integrações e cuidei do deploy em Linux.</p>
+                    <p><b>Também testei a segurança do front-end e das APIs e corrigi as vulnerabilidades encontradas.</b></p>
+                    <small>C#, ASP.NET, Blazor, MudBlazor, Python, PostgreSQL, Linux</small>
+                </div>
+            </li>
+            <li>
+                <span class="ano">2023 a 2024</span>
+                <div>
+                    <h3>Nelogica</h3>
+                    <h4>Agente de suporte, depois analista de incidentes</h4>
+                    <p>Comecei no suporte às plataformas Profit, Vector e BlackArrow, com atendimento também aos canais internacionais. Depois passei a investigar falhas pelos logs, em contato direto com o time de desenvolvimento.</p>
+                    <p><b>Desenvolvi automações para o mercado financeiro em NTSL.</b></p>
+                    <small>NTSL, Delphi, análise de logs, Jira, Zendesk</small>
+                </div>
+            </li>
+        </ul>
     </section>
 
     <!-- Projetos -->
     <section id="projetos">
         <div class="heading">
             <h3>Projetos</h3>
-            <h2>Em breve</h2>
+            <h2>O que eu ando construindo</h2>
+        </div>
+        <div class="projetos-content">
+            <a class="col vestai" href="https://github.com/victrfiuza/VestAI" target="_blank" rel="noopener">
+                <h3>VestAI</h3>
+                <p>Meu TCC: um app que usa IA generativa para mostrar como uma roupa fica em você, a partir de fotos.</p>
+                <span>Ver no GitHub</span>
+            </a>
+            <div class="col portfolio">
+                <h3>Este portfólio</h3>
+                <p>HTML, CSS e um pouquinho de JavaScript.</p>
+            </div>
         </div>
     </section>
 
     <!-- Formação -->
     <section class="certificacoes" id="formacao">
         <div class="heading">
-            <h3>Formação</h3>
+            <h3>Formação e certificações</h3>
             <h2>O que eu estudei</h2>
         </div>
         <ul class="lista">
+            <li><b>Análise e Desenvolvimento de Sistemas</b><span>UNISINOS, 2026</span></li>
+            <li><b>AWS Certified AI Practitioner</b><span>AWS, 2026</span></li>
+            <li><b>Cybersecurity Essentials</b><span>Cisco, 2023</span></li>
+            <li><b>C#: Object-Oriented Programming (OOP)</b><span>Udemy, 2024</span></li>
             <li><b>Robótica com Arduino</b><span>SENAI, 2022</span></li>
         </ul>
     </section>
