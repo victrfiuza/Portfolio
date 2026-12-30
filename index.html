@@ -5,11 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>.victor</title>
     <meta name="description" content="Portfólio de Victor Fiuza, desenvolvedor Full Stack: C#, .NET, React e TypeScript.">
+    <link rel="icon" href="img/icone.svg" type="image/svg+xml">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
     <!-- meu site -->
     <link rel="stylesheet" href="style.css">
-    <!-- versão da IA: só vale quando a classe "ia" está no <html> -->
+    <!-- versão com IA: só vale quando a classe "ia" está no <html>. O site abre nela, a não ser que a pessoa tenha escolhido a original -->
     <link rel="stylesheet" href="ia.css">
+    <script>
+        let versao;
+        try { versao = localStorage.getItem('versao'); } catch {}
+        if (versao !== '1') document.documentElement.classList.add('ia');
+    </script>
 </head>
 <body>
     <header>
@@ -30,14 +36,14 @@
         <div class="home-text">
             <h1>Victor Fiuza</h1>
             <h5>Desenvolvedor Full Stack</h5>
-            <p>Trabalho com C#, .NET, React e TypeScript.</p>
-            <p>esse portfolio tem a base do primeiro que eu fiz, em 2022, inspirado no site do baterista travis barker.</p>
-            <p>o da foto sou eu, criança, recriado na capa de um dos meus álbuns favoritos: hotel diablo, do machine gun kelly.</p>
+            <p>Trabalho com C#, .NET, React e TypeScript.<span class="so-ia"> Hoje estou na Processor, em um ecossistema com muitos microsserviços.</span></p>
+            <p class="so-mao">esse portfolio tem a base do primeiro que eu fiz, em 2022, inspirado no site do baterista travis barker.</p>
+            <p class="so-mao">o da foto sou eu, criança, recriado na capa de um dos meus álbuns favoritos: hotel diablo, do machine gun kelly.</p>
             <div class="versao">
-                <p class="so-mao">quer ver a versão que a ia fez? ficou melhor, obviamente kkkkkkk. é só clicar.</p>
-                <p class="so-ia">essa é a versão da ia. mesmo site, mesmo victor, só que exibido. a minha continua lá, firme e forte.</p>
-                <button class="botao" id="trocar">Ver a versão da IA</button>
+                <p class="so-mao">também tem uma versão utilizando inteligência artificial.</p>
+                <button class="botao" id="trocar">Ver versão com IA</button>
                 <a class="botao claro" href="https://github.com/victrfiuza" target="_blank" rel="noopener">GitHub</a>
+                <p class="so-ia">Versão utilizando inteligência artificial. A original foi feita antes da IA.</p>
             </div>
         </div>
         <div class="home-img">
@@ -52,9 +58,10 @@
             <h2>Eu sou o Victor</h2>
         </div>
         <div>
+            <p>Praticamente cresci no computador. Com uns 13 anos eu já fazia mods para Minecraft e aprendi a subir um servidor para jogar com os amigos. Foi aí que a programação começou para mim.</p>
             <p>Sou formado em Análise e Desenvolvimento de Sistemas pela UNISINOS. Passei pela Nelogica investigando incidentes em sistemas do mercado financeiro e, desde 2024, trabalho como Full Stack.</p>
-            <p>Hoje estou na Processor, em um ecossistema com cerca de 60 microsserviços.</p>
-            <p>Nas horas vagas, jogo no PC e no PS5 e mexo com hardware.</p>
+            <p>Hoje estou na Processor, em um ecossistema com muitos microsserviços.</p>
+            <p>Fora do código, jogo de tudo, e corrida é no volante, um G29. Também toco guitarra e violão, uso impressora 3D e mexo com hardware.</p>
         </div>
     </section>
 
@@ -71,8 +78,8 @@
                     <h3>Processor</h3>
                     <h4>Desenvolvedor Full Stack</h4>
                     <p>Desenvolvo e mantenho APIs, interfaces e microsserviços, com testes, code review e investigação de incidentes em produção.</p>
-                    <p><b>Conduzi do zero a migração de uma integração com a OpenAI para o Amazon Bedrock.</b></p>
-                    <small>C#, .NET Core, React, TypeScript, SQL Server, AWS, Azure</small>
+                    <p><b>Conduzi do zero a migração de uma integração de IA generativa para outra plataforma.</b></p>
+                    <small>C#, .NET Core, Python, React, TypeScript, SQL Server, PostgreSQL, MySQL, AWS, Azure, GCP</small>
                 </div>
             </li>
             <li>
@@ -107,7 +114,7 @@
         <div class="projetos-content">
             <a class="col vestai" href="https://github.com/victrfiuza/VestAI" target="_blank" rel="noopener">
                 <h3>VestAI</h3>
-                <p>Meu TCC: um app que usa IA generativa para mostrar como uma roupa fica em você, a partir de fotos.</p>
+                <p>Meu TCC: um provador virtual. Você escolhe uma foto sua e a de uma peça, e a IA mostra a roupa em você. Fiz o app e a API, que confere o login, valida as fotos e fala com o modelo. Nenhuma foto fica salva. <small>React Native, TypeScript, ASP.NET Core, Supabase, Gemini (Vertex AI)</small></p>
                 <span>Ver no GitHub</span>
             </a>
             <div class="col portfolio">
@@ -126,8 +133,8 @@
         <ul class="lista">
             <li><b>Análise e Desenvolvimento de Sistemas</b><span>UNISINOS, 2026</span></li>
             <li><b>AWS Certified AI Practitioner</b><span>AWS, 2026</span></li>
-            <li><b>Cybersecurity Essentials</b><span>Cisco, 2023</span></li>
             <li><b>C#: Object-Oriented Programming (OOP)</b><span>Udemy, 2024</span></li>
+            <li><b>Cybersecurity Essentials</b><span>Cisco, 2023</span></li>
             <li><b>Robótica com Arduino</b><span>SENAI, 2022</span></li>
         </ul>
     </section>
@@ -146,10 +153,10 @@
     </section>
 
     <footer>
-        <p>Feito por Victor Fiuza<span class="so-ia">, com a IA se exibindo</span></p>
+        <p>Feito por Victor Fiuza<span class="so-ia">, com IA</span></p>
     </footer>
 
     <script src="script.js"></script>
-    <script src="ia.js"></script>
+    <script src="ia.js" onerror="document.documentElement.classList.remove('ia')"></script>
 </body>
 </html>
