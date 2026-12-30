@@ -1,0 +1,237 @@
+/* Versão da IA. Tudo depende da classe "ia" no <html>:
+   mesma página e mesmo conteúdo do index.html, outro acabamento. */
+::view-transition-old(root), ::view-transition-new(root){ animation: none; mix-blend-mode: normal; }
+
+.ia{
+    color-scheme: dark;
+    --branco: #0c0c0d;
+    --preto: #ffffff;
+    --cinza: #a1a1a6;
+    --cinza-claro: #1b1b1d;
+    --linha: #3a3a3d;
+}
+.ia body{ overflow-x: clip; }
+.ia .so-ia{ display: inline; }
+.ia p.so-ia{ display: block; }
+.ia .so-mao{ display: none; }
+
+/* menu vira uma cápsula */
+.ia header, .ia header.rolou, .ia header.aberto{
+    top: 14px;
+    left: var(--lado);
+    right: var(--lado);
+    height: 56px;
+    padding: 0 8px 0 24px;
+    border-radius: 28px;
+    color: #fff;
+    background: #1b1b1d;
+}
+.ia .logo{ color: #fff; }
+.ia .navlist{ gap: 2px; color: #fff; }
+.ia .navlist a{ padding: 8px 17px; border: 0; border-radius: 22px; transition: background .25s, color .25s; }
+.ia .navlist a:hover{ background: #ffffff24; }
+.ia .navlist a[aria-current]{ color: #0c0c0d; background: #fff; }
+.ia #menu-icon{ height: 42px; color: #0c0c0d; background: #fff; }
+
+/* home: a foto ganha cor e cresce até tomar a tela */
+.ia .home{ display: block; position: relative; height: 210vh; }
+.ia .home-img{
+    position: sticky;
+    top: 0;
+    width: calc(50% + 50% * var(--abre, 0));
+    height: 100vh;
+    margin-left: auto;
+}
+.ia .home-img img{ filter: none; object-position: center 42%; transform: scale(calc(1.12 - .12 * var(--abre, 0))) translate(var(--mx, 0), var(--my, 0)); }
+.ia .home-img::after{ inset: 0; height: auto; background: linear-gradient(90deg, #0c0c0d 0, #0c0c0d00 34%); opacity: calc(1 - var(--abre, 0)); }
+.ia .home-text{
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100vh;
+    padding: 90px 0 30px 6vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.ia .home-text h1{ font-size: clamp(3.4rem, 10vw, 11rem); letter-spacing: -.06em; line-height: .9; white-space: nowrap; margin-bottom: 24px; }
+.ia h1 span{ display: inline-block; }
+.ia h1 > span{ margin-right: .2em; }
+.ia .home-text p, .ia .home-text h5{ max-width: 400px; }
+.ia .versao{ border: 0; padding: 0; margin-top: 12px; }
+.ia .versao p{ color: var(--cinza); }
+.ia .versao p b{ color: #fff; }
+
+/* sobre: painel branco que sobe por cima da foto */
+.ia .sobre{
+    position: relative;
+    z-index: 3;
+    margin-top: -48px;
+    padding-top: 130px;
+    border-radius: 48px;
+    color: #161617;
+    background: #fff;
+}
+.ia .sobre h3{ color: #6e6e73; }
+.ia .sobre h2{ font-size: clamp(2.6rem, 5.6vw, 5.4rem); }
+.ia .sobre p{ font-size: clamp(20px, 2.1vw, 29px); line-height: 1.35; letter-spacing: -.02em; font-weight: 500; }
+.ia .sobre p span{ color: #8a8a90; transition: color .35s; }
+.ia .sobre p span.lida{ color: #161617; }
+#rede{ display: none; }
+.ia #rede{ display: block; grid-column: 1 / -1; width: 100%; height: 340px; margin-top: 20px; }
+
+.ia .heading, .ia .lista{ max-width: 1240px; }
+
+/* experiência: um ano gigante que gira como contador, texto sem caixa */
+.ia #experiencia{ display: grid; grid-template-columns: 48% 1fr; column-gap: 5%; padding-bottom: 0; }
+.ia #experiencia .heading{ grid-column: 1 / -1; width: 100%; margin-bottom: 0; }
+.rolo{ display: none; }
+.ia .rolo{
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    font-size: 16.6vw;
+    font-weight: 700;
+    letter-spacing: -.07em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+.rolo div{ height: 1em; overflow: clip; overflow-clip-margin: .04em; }
+.rolo i{ display: block; font-style: normal; transform: translateY(calc(var(--n, 0) * -1em)); }
+.ia .empregos{ margin: 0; }
+.ia .empregos li{ display: flex; flex-direction: column; justify-content: center; gap: 12px; min-height: 100vh; padding: 0; border: 0; }
+.ia .empregos .ano{ color: var(--cinza); }
+.ia .empregos h3{ font-size: clamp(2rem, 3.9vw, 4rem); letter-spacing: -.05em; line-height: 1; }
+.ia .empregos h4{ margin: 10px 0 26px; font-size: 20px; color: var(--cinza); }
+.ia .empregos p{ max-width: 48ch; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.45; margin-bottom: 16px; }
+.ia .empregos small{ display: block; max-width: 44ch; margin-top: 24px; }
+
+/* projetos: cada um é uma cena, não um cartão */
+.ia #projetos{ padding: 120px 0 0; }
+.ia #projetos .heading{ max-width: none; padding-inline: var(--lado); }
+.ia .projetos-content{ display: block; max-width: none; }
+.ia .col, .ia .col:hover{ position: relative; color: #fff; background: none; border-radius: 0; }
+.arte{ display: none; }
+.ia .arte{ display: block; }
+.ia .vestai, .ia .vestai:hover{ display: block; height: 100vh; min-height: 620px; padding: 0; overflow: clip; background: var(--cena, #14286b); transition: background .8s; }
+.ia .vestai h3{ position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font-size: 30vw; letter-spacing: -.08em; line-height: 1; }
+.ia .vestai .arte{ position: absolute; inset: 0; }
+#camisa{ width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
+#camisa:active{ cursor: grabbing; }
+.ia .vestai p{ position: absolute; z-index: 1; left: var(--lado); bottom: 44px; max-width: 34ch; font-size: 20px; line-height: 1.4; pointer-events: none; }
+.ia .vestai span{ position: absolute; z-index: 1; right: var(--lado); bottom: 44px; padding: 12px 0; font-size: 20px; }
+.ia .vestai .arte.dica{ inset: auto; top: 96px; left: var(--lado); font-size: 17px; pointer-events: none; }
+.ia .portfolio{ display: grid; grid-template-columns: 30% 1fr; column-gap: 5%; grid-template-rows: 1fr auto; align-items: end; min-height: 0; padding: 120px 0 120px var(--lado); }
+.ia .portfolio h3{ font-size: clamp(2.2rem, 4vw, 4rem); letter-spacing: -.05em; line-height: 1; grid-column: 1; align-self: end; }
+.ia .portfolio p{ grid-column: 1; font-size: 20px; color: var(--cinza); }
+.ia .portfolio .arte{ position: relative; grid-column: 2; grid-row: 1 / 3; height: 72vh; background: url(img/eu.jpg) center 38% / cover; }
+.ia .portfolio .arte::before{
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    filter: grayscale(1) contrast(.82) brightness(1.2);
+    clip-path: inset(0 calc(100% - var(--corte, 50%)) 0 0);
+}
+.ia .portfolio .arte::after{ content: ''; position: absolute; top: 0; bottom: 0; left: var(--corte, 50%); width: 3px; margin-left: -1px; background: #fff; }
+
+/* listas e contato */
+.ia .certificacoes .lista li{ transition: padding .35s, background .35s, color .35s; border-radius: 0; }
+.ia .certificacoes .lista li:hover{ padding-inline: 26px; color: #0c0c0d; background: #fff; border-radius: 18px; }
+.ia .certificacoes .lista li:hover span{ color: #48484a; }
+/* contato: a mensagem se escreve clicando nas palavras */
+.ia .contato{ position: relative; z-index: 2; padding-block: 140px 110px; color: #161617; background: #fff; }
+.ia .contato .heading h3{ color: #6e6e73; }
+.ia .contato h2{ font-size: clamp(2.8rem, 10.4vw, 11rem); letter-spacing: -.06em; }
+.ia .contato .lista li{ border-color: #d2d2d7; }
+.conversa{ display: none; }
+.ia .conversa{ display: block; max-width: 1240px; margin: 0 auto 90px; }
+.conversa p{ font-size: clamp(1.6rem, 3.7vw, 3.6rem); font-weight: 500; letter-spacing: -.04em; line-height: 1.32; }
+.conversa p button{
+    padding: 0 .12em;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    color: #fff;
+    background: #161617;
+    border: 0;
+    border-radius: .14em;
+    cursor: pointer;
+}
+.conversa p button:hover{ background: #48484a; }
+.conversa .acoes{ display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 36px; }
+.conversa .acoes .botao{ color: #fff; background: #161617; border-color: #161617; }
+.conversa .acoes .botao + .botao{ color: #161617; background: #fff; }
+.conversa small{ font-size: 16px; color: #6e6e73; }
+
+/* fim: a foto perde a cor e devolve a página para o Victor */
+.fim{ display: none; }
+.ia footer{ position: relative; padding: 0; color: #fff; background: #0c0c0d; }
+.ia footer > p{ position: absolute; z-index: 1; right: var(--lado); bottom: 34px; color: #fff; }
+.ia .fim{ position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; height: 100vh; min-height: 600px; padding: 0 var(--lado) 90px; overflow: clip; text-align: left; }
+.fim img{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; filter: grayscale(var(--sem-cor, 0)); }
+.fim::after{ content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #0c0c0de6, #0c0c0d00 65%); }
+.fim strong, .fim span, .fim button{ position: relative; z-index: 1; }
+.fim strong{ font-size: clamp(2.8rem, 8vw, 8.4rem); letter-spacing: -.06em; line-height: .95; }
+.fim span{ max-width: 44ch; margin: 20px 0 26px; font-size: 20px; }
+.fim .botao, .fim .botao:hover{ color: #161617; background: #fff; border-color: #fff; }
+
+/* volta, sempre à mão */
+#voltar{
+    display: none;
+    position: fixed;
+    z-index: 9;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    min-height: 46px;
+    padding: 0 22px;
+    border: 1px solid #ffffff40;
+    border-radius: 24px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    white-space: nowrap;
+    color: #fff;
+    background: #1b1b1d;
+    cursor: pointer;
+}
+.ia #voltar.visivel{ display: block; }
+#voltar:hover{ color: #161617; background: #fff; }
+
+/* movimento pela rolagem: só posição, nada some */
+@supports (animation-timeline: view()){
+    @media (prefers-reduced-motion: no-preference){
+        .ia .heading, .ia .lista, .ia .conversa{ animation: sobe linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+    }
+}
+@keyframes sobe{ from{ transform: translateY(110px); } to{ transform: none; } }
+
+@media (max-width: 1180px){
+    .ia .navlist{ top: 64px; left: 0; right: 0; padding: 12px; border-radius: 26px; background: #1b1b1d; }
+}
+@media (max-width: 760px){
+    .ia .home{ display: flex; flex-direction: column; height: auto; }
+    .ia .home-img{ position: relative; order: -1; width: 100%; height: 78vh; aspect-ratio: auto; }
+    .ia .home-img::after{ background: linear-gradient(0deg, #0c0c0d 0, #0c0c0d00 45%); opacity: 1; }
+    .ia .home-text{ position: relative; width: auto; height: auto; margin-top: -110px; padding: 0 var(--lado) 110px; }
+    .ia .home-text h1{ font-size: 16.5vw; white-space: normal; }
+    .ia .sobre{ padding-top: 80px; border-radius: 32px; }
+    .ia #rede{ height: 260px; }
+    .ia #experiencia{ display: block; }
+    .ia .rolo{ top: 70px; z-index: 1; height: auto; margin-inline: calc(var(--lado) * -1); padding: 14px var(--lado) 10px; font-size: 30vw; background: #0c0c0d; }
+    .ia .empregos li{ min-height: 74vh; justify-content: flex-start; padding: 26px 0 60px; gap: 4px; }
+    .ia .vestai p{ bottom: 136px; right: var(--lado); font-size: 17px; }
+    .ia .vestai span{ right: auto; left: var(--lado); bottom: 80px; }
+    .ia .vestai .arte.dica{ right: var(--lado); }
+    .ia .portfolio{ display: block; padding: 80px 0 60px; }
+    .ia .portfolio h3, .ia .portfolio p{ margin-inline: var(--lado); }
+    .ia .portfolio .arte{ height: 62vh; margin-top: 26px; }
+    .ia .contato{ padding-block: 90px 70px; }
+    .ia .conversa{ margin-bottom: 60px; }
+    .fim span{ font-size: 18px; }
+}

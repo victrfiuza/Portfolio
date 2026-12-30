@@ -6,7 +6,10 @@
     <title>.victor</title>
     <meta name="description" content="Portfólio de Victor Fiuza, desenvolvedor Full Stack: C#, .NET, React e TypeScript.">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+    <!-- meu site -->
     <link rel="stylesheet" href="style.css">
+    <!-- versão da IA: só vale quando a classe "ia" está no <html> -->
+    <link rel="stylesheet" href="ia.css">
 </head>
 <body>
     <header>
@@ -30,7 +33,12 @@
             <p>Trabalho com C#, .NET, React e TypeScript.</p>
             <p>esse portfolio tem a base do primeiro que eu fiz, em 2022, inspirado no site do baterista travis barker.</p>
             <p>o da foto sou eu, criança, recriado na capa de um dos meus álbuns favoritos: hotel diablo, do machine gun kelly.</p>
-            <a class="botao" href="https://github.com/victrfiuza" target="_blank" rel="noopener">GitHub</a>
+            <div class="versao">
+                <p class="so-mao">quer ver a versão que a ia fez? ficou melhor, obviamente kkkkkkk. é só clicar.</p>
+                <p class="so-ia">essa é a versão da ia. mesmo site, mesmo victor, só que exibido. a minha continua lá, firme e forte.</p>
+                <button class="botao" id="trocar">Ver a versão da IA</button>
+                <a class="botao claro" href="https://github.com/victrfiuza" target="_blank" rel="noopener">GitHub</a>
+            </div>
         </div>
         <div class="home-img">
             <img src="img/eu.jpg" alt="Victor criança, em uma recriação da capa do álbum Hotel Diablo">
@@ -138,9 +146,10 @@
     </section>
 
     <footer>
-        <p>Feito por Victor Fiuza</p>
+        <p>Feito por Victor Fiuza<span class="so-ia">, com a IA se exibindo</span></p>
     </footer>
 
     <script src="script.js"></script>
+    <script src="ia.js"></script>
 </body>
 </html>

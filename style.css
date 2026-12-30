@@ -105,9 +105,11 @@ section{ padding: 110px var(--lado); }
     height: 170px;
     background: linear-gradient(#161617b3, #16161700);
 }
+.versao{ max-width: 470px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--linha); }
+.versao p{ margin-bottom: 18px; }
+.versao .botao{ display: inline-block; margin: 0 8px 8px 0; }
+.so-ia{ display: none; }
 .botao{
-    display: inline-block;
-    margin-top: 20px;
     padding: 11px 24px;
     border: 1px solid var(--preto);
     border-radius: 26px;
@@ -119,7 +121,8 @@ section{ padding: 110px var(--lado); }
     background: var(--preto);
     transition: background .3s, color .3s;
 }
-.botao:hover{ color: var(--preto); background: var(--branco); }
+.botao.claro, .botao:hover{ color: var(--preto); background: var(--branco); }
+.botao.claro:hover{ color: var(--branco); background: var(--preto); }
 
 /* Sobre */
 .sobre{
