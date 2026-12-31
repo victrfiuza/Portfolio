@@ -7,7 +7,7 @@ function abrirMenu(aberto) {
     navlist.classList.toggle('active', aberto);
     header.classList.toggle('aberto', aberto);
     menu.setAttribute('aria-expanded', aberto);
-    menu.textContent = aberto ? 'Fechar' : 'Menu';
+    menu.textContent = T(aberto ? 'Fechar' : 'Menu');
 }
 
 menu.addEventListener('click', () => abrirMenu(!navlist.classList.contains('active')));

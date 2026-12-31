@@ -11,6 +11,8 @@
     <link rel="stylesheet" href="style.css">
     <!-- versão com IA: só vale quando a classe "ia" está no <html>. O site abre nela, a não ser que a pessoa tenha escolhido a original -->
     <link rel="stylesheet" href="ia.css">
+    <!-- textos em português, inglês e espanhol, para as duas versões -->
+    <script src="idiomas.js"></script>
     <script>
         let versao;
         try { versao = localStorage.getItem('versao'); } catch {}
@@ -20,6 +22,11 @@
 <body>
     <header>
         <a class="logo" href="#home">.victor</a>
+        <nav class="idiomas" aria-label="Idioma">
+            <a href="?lang=pt" lang="pt" aria-label="Português">PT</a>
+            <a href="?lang=en" lang="en" aria-label="English">EN</a>
+            <a href="?lang=es" lang="es" aria-label="Español">ES</a>
+        </nav>
         <button id="menu-icon" aria-expanded="false">Menu</button>
         <ul class="navlist">
             <li><a href="#home">Home</a></li>
@@ -36,7 +43,8 @@
         <div class="home-text">
             <h1>Victor Fiuza</h1>
             <h5>Desenvolvedor Full Stack</h5>
-            <p>Trabalho com C#, .NET, React e TypeScript.<span class="so-ia"> Hoje estou na Processor, em um ecossistema com muitos microsserviços.</span></p>
+            <p class="so-mao">Trabalho com C#, .NET, React e TypeScript.</p>
+            <p class="so-ia">Trabalho com C#, .NET, React e TypeScript, da interface às APIs e à nuvem.</p>
             <p class="so-mao">esse portfolio tem a base do primeiro que eu fiz, em 2022, inspirado no site do baterista travis barker.</p>
             <p class="so-mao">o da foto sou eu, criança, recriado na capa de um dos meus álbuns favoritos: hotel diablo, do machine gun kelly.</p>
             <div class="versao">
@@ -156,6 +164,7 @@
         <p>Feito por Victor Fiuza<span class="so-ia">, com IA</span></p>
     </footer>
 
+    <script>traduzir(document.documentElement); ligarIdiomas();</script>
     <script src="script.js"></script>
     <script src="ia.js" onerror="document.documentElement.classList.remove('ia')"></script>
 </body>

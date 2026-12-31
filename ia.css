@@ -29,6 +29,7 @@ html.ia{ scroll-padding-top: 0; }
 .ia #menu-icon{ color: #0c0c0d; background: #fff; }
 #voltar{ display: none; min-height: 42px; padding: 0 18px; border: 1px solid #ffffff66; border-radius: 22px; font: inherit; font-size: 16px; font-weight: 500; white-space: nowrap; color: #fff; background: none; cursor: pointer; }
 .ia #voltar.visivel{ display: block; }
+.ia .idiomas{ margin: 0; color: #fff; }
 #voltar:hover{ color: #0c0c0d; background: #fff; }
 
 /* home: a foto ganha cor e cresce até tomar a tela */
@@ -68,11 +69,6 @@ html.ia{ scroll-padding-top: 0; }
 /* sobre: o nome sai de trás da cabeça. Camadas: foto, letras, foto recortada */
 .letreiro, .sombra, .cenas, .origem, .servicos, .folga, .quadro{ display: none; }
 .ia .em-cena .letreiro, .ia .em-cena .sombra, .ia .cenas, .ia .origem, .ia .servicos, .ia .folga{ display: block; }
-.ia .home-img .recorte, .ia .quadro .recorte{
-    -webkit-mask: var(--recorte) 0 0 / 100% 100% no-repeat;
-    mask: var(--recorte) 0 0 / 100% 100% no-repeat;
-    --recorte: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1254' height='1254' viewBox='0 0 1254 1254'%3E%3Cfilter id='f' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeGaussianBlur stdDeviation='2.2'/%3E%3C/filter%3E%3Cpath filter='url(%23f)' d='M588 203Q600 200 625 196Q650 191 675 192Q700 192 720 198Q740 203 760 213Q780 222 798 234Q815 245 830 260Q845 275 857 293Q868 310 874 328Q879 345 880 365Q881 385 879 405Q877 425 872 443Q866 460 858 473Q850 486 853 495Q856 503 856 512Q856 520 851 535Q845 550 838 565Q830 580 821 593Q812 606 804 608Q795 610 791 611Q786 612 782 627Q777 642 770 659Q762 675 756 684Q750 693 770 698Q790 703 815 715Q840 726 860 741Q880 755 893 770Q905 785 918 803Q930 820 939 838Q947 855 954 878Q960 900 966 923Q972 945 986 954Q1000 962 1030 957Q1060 952 1073 969Q1085 985 1108 983Q1130 980 1265 976Q1400 972 1600 986Q1800 1000 1800 1400Q1800 1800 600 1800Q-600 1800 -600 1423Q-600 1046 -330 1046Q-60 1046 10 1045Q80 1044 115 1042Q150 1040 161 1029Q172 1018 189 1014Q205 1010 215 985Q225 960 235 935Q245 910 255 885Q265 860 275 838Q285 815 298 800Q310 785 330 768Q350 750 375 734Q400 718 425 709Q450 700 475 690Q500 680 519 675Q538 669 536 655Q534 640 532 623Q529 606 522 604Q515 602 508 594Q500 585 495 568Q490 550 485 535Q480 520 478 508Q475 495 477 488Q478 480 473 465Q468 450 464 435Q460 420 459 403Q457 385 457 368Q456 350 460 333Q463 315 471 300Q478 285 487 274Q495 262 505 251Q515 240 530 229Q545 217 560 212Q575 206 588 203ZM-20 -20H50L62 400 72 900 82 1274H-20Z'/%3E%3C/svg%3E");
-}
 .letreiro{ position: absolute; inset: 0; color: #fff; font-weight: 700; }
 /* a foto cobre a tela pela largura, então o rosto fica sempre nesta altura */
 .par{ position: absolute; left: 0; right: 0; top: calc(38vw - (100vw - 100vh) * .22); height: 0; }
@@ -108,7 +104,8 @@ html.ia{ scroll-padding-top: 0; }
 .ia .sobre > div:not(.cenas, .origem, .servicos){ display: none; }
 .oculto{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .ia .sobre{ scroll-margin-top: 3vh; }
-.cenas{ height: 165vh; }
+.cenas{ position: relative; height: 165vh; }
+.parada{ position: absolute; top: 50vh; }
 .servicos, .origem{ height: 100vh; }
 .palco{ position: sticky; top: 0; height: 100vh; overflow: clip; }
 .sombra{ position: absolute; inset: 45% 0 0; background: linear-gradient(0deg, #0c0c0d, #0c0c0de6 18%, #0c0c0d00); }
@@ -381,7 +378,19 @@ html.ia{ scroll-padding-top: 0; }
     .ia .navlist{ padding: 6px var(--lado) 24px; background: #0c0c0d; }
     .ia .navlist a{ display: inline-block; }
 }
+/* no toque, quem encaixa as cenas é o próprio navegador: mais leve do que rolar por JavaScript */
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference){
+    html.ia{ scroll-snap-type: y proximity; }
+    .ia .cenas, .ia .parada, .ia .origem, .ia .servicos, .ia .vestai, .ia .folga{ scroll-snap-align: start; }
+}
+/* a mistura de cores na tela inteira é cara para o celular: aqui a luz é só uma transparência */
+@media (max-width: 760px), (pointer: coarse){
+    .ia .luz{ inset: 0; mix-blend-mode: normal; background: radial-gradient(60% 46% at 34% 42%, #9a3fe066, #9a3fe000), radial-gradient(50% 34% at 74% 70%, #ff9a5c33, #ff9a5c00); }
+}
 @media (max-width: 760px){
+    /* não cabe tudo no topo: depois que rola, os idiomas ficam no menu aberto */
+    .ia header:not(.aberto) #voltar.visivel ~ .idiomas, .ia header.aberto #voltar{ display: none; }
+    .ia .idiomas{ margin-right: 6px; }
     .ia .home{ display: flex; flex-direction: column; height: auto; }
     .ia .home-img{ position: relative; order: -1; width: 100%; height: 78vh; aspect-ratio: auto; }
     .ia .luz{ left: -20%; }
@@ -423,7 +432,7 @@ html.ia{ scroll-padding-top: 0; }
     .ano-grande{ display: none; }
     .ia .cena-emprego{ margin-top: 26px; }
     .ia .cena-emprego .manchete small{ margin: 0; }
-    .manchete{ height: 90px; margin: 0; justify-content: flex-start; }
+    .manchete{ height: auto; min-height: 90px; margin: 0; justify-content: flex-start; }
     .manchete strong{ font-size: 23px; }
     .passos{ margin: 6px 0 6px; }
     .visual{ height: min(44vh, 380px); }

@@ -4,18 +4,21 @@ const raiz = document.documentElement;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const calmo = matchMedia('(prefers-reduced-motion: reduce)');
 const ligada = () => raiz.classList.contains('ia');
+// celular e tablet: menos pixels e menos quadros por segundo, com a mesma cara
+const leve = matchMedia('(max-width: 760px), (pointer: coarse)').matches, toque = matchMedia('(pointer: coarse)');
+const nitidez = teto => Math.min(devicePixelRatio || 1, leve ? teto : 2);
 const limite = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 
 // peças que só existem na versão da IA
 $('.home-img').insertAdjacentHTML('beforeend', '<div class="luz" aria-hidden="true"></div>');
-$('#menu-icon').insertAdjacentHTML('beforebegin', '<button id="voltar">Versão original</button>');
+$('.idiomas').insertAdjacentHTML('beforebegin', '<button id="voltar">Versão original</button>');
 const [infancia, formado] = $$('.sobre p').map(p => p.textContent);
 const camadas = [
   { nome: 'Interface', stacks: ['React', 'TypeScript'], fala: 'O que a pessoa vê, clica e espera que responda.' },
   { nome: 'APIs e serviços', stacks: ['C#', '.NET Core', 'Python'], fala: 'As regras, as integrações e um gateway de IA em Python.' },
   { nome: 'Dados', stacks: ['SQL Server', 'PostgreSQL', 'MySQL'], extras: ['Data Lake', 'Azure Storage'], fala: 'E Data Lake, Azure Storage e um pouco de MongoDB.' },
   { nome: 'Nuvem', stacks: ['AWS', 'Azure', 'GCP'], fala: 'A base que mantém o resto de pé.' }];
-$('.sobre').insertAdjacentHTML('beforeend', `<div class="cenas"><div class="palco">
+$('.sobre').insertAdjacentHTML('beforeend', `<div class="cenas"><i class="parada"></i><div class="palco">
   <div class="quadro"></div><h2 class="oculto">Eu sou o Victor</h2>
   <p>O da foto sou eu, criança, na capa de um dos meus álbuns favoritos: Hotel Diablo, do Machine Gun Kelly.</p><p>${formado}</p>
 </div></div>
@@ -38,7 +41,7 @@ $('.home-img').insertAdjacentHTML('beforeend', '<div class="letreiro" aria-hidde
   '</div><div class="sombra"></div>');
 // a foto vira duas camadas que se movem separadas: o fundo e, por cima, o Victor com a mesa
 for (const t of [$('.home-img'), $('.quadro')]) {
-  t.insertAdjacentHTML(t.matches('.quadro') ? 'afterbegin' : 'beforeend', '<img class="camada fundo" src="img/fundo.jpg" alt=""><img class="camada recorte" src="img/eu.jpg" alt="">');
+  t.insertAdjacentHTML(t.matches('.quadro') ? 'afterbegin' : 'beforeend', '<img class="camada fundo" src="img/fundo.jpg" alt=""><img class="camada recorte" src="img/recorte.webp" alt="">');
 }
 $('.home-img').append($('.luz'));
 $('.vestai').insertAdjacentHTML('beforeend', '<div class="arte"><canvas id="camisa" role="img" aria-label="Camiseta em 3D: arraste para girar, clique para trocar a estampa"></canvas></div>');
@@ -52,7 +55,7 @@ $('.contato .lista').insertAdjacentHTML('beforebegin', `<div class="conversa">
   <p>Oi, Victor! Sou <button data-i="0"></button> e queria falar sobre <button data-i="1"></button>. Podemos conversar <button data-i="2"></button>?</p>
   <div class="acoes"><a class="botao" id="enviar">Abrir no e-mail</a><button class="botao" id="copiar">Copiar mensagem</button><small id="aviso" aria-live="polite">Clique nas palavras em roxo para montar a sua.</small></div>
 </div>`);
-$('footer').insertAdjacentHTML('afterbegin', `<div class="fim"><img src="img/eu.jpg" alt="">
+$('footer').insertAdjacentHTML('afterbegin', `<div class="fim"><img src="img/eu.jpg" alt="" loading="lazy">
   <strong>Foi isso!</strong><span>A base é do primeiro site que eu fiz, em 2022, inspirado no site do baterista Travis Barker. A versão original foi feita antes da IA, e esta, com IA. As ideias e as escolhas são minhas nas duas.</span>
   <button class="botao" id="fechar">Ver versão original</button></div>`);
 
@@ -62,18 +65,19 @@ const opcoes = [
   ['uma vaga', 'um projeto', 'o VestAI', 'Hotel Diablo'],
   ['esta semana', 'hoje', 'na semana que vem', 'quando der']];
 const escolha = [0, 0, 0], palavras = $$('.conversa p button');
-const mensagem = () => `Oi, Victor! Sou ${opcoes[0][escolha[0]]} e queria falar sobre ${opcoes[1][escolha[1]]}. Podemos conversar ${opcoes[2][escolha[2]]}?`;
+const palavra = i => T(opcoes[i][escolha[i]]);
+const mensagem = () => `${T('Oi, Victor! Sou')} ${palavra(0)} ${T('e queria falar sobre')} ${palavra(1)}${T('. Podemos conversar')} ${palavra(2)}?`;
 function escrever() {
-  palavras.forEach((b, i) => { b.textContent = opcoes[i][escolha[i]]; b.setAttribute('aria-label', b.textContent + ', clique para trocar'); });
-  $('#enviar').href = 'mailto:victorfiuza@icloud.com?subject=' + encodeURIComponent('Vi seu portfólio') + '&body=' + encodeURIComponent(mensagem());
+  palavras.forEach((b, i) => { b.textContent = palavra(i); b.setAttribute('aria-label', b.textContent + T(', clique para trocar')); });
+  $('#enviar').href = 'mailto:victorfiuza@icloud.com?subject=' + encodeURIComponent(T('Vi seu portfólio')) + '&body=' + encodeURIComponent(mensagem());
 }
 palavras.forEach((b, i) => b.addEventListener('click', () => {
   escolha[i] = (escolha[i] + 1) % 4; escrever();
   if (!calmo.matches) b.animate([{ transform: 'translateY(.3em) rotate(-3deg)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,1.8,.4,1)' });
 }));
 $('#copiar').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(mensagem()); $('#aviso').textContent = 'Copiada! É só colar no e-mail ou no LinkedIn.'; }
-  catch { $('#aviso').textContent = 'Não deu para copiar daqui. Meu e-mail: victorfiuza@icloud.com'; }
+  try { await navigator.clipboard.writeText(mensagem()); $('#aviso').textContent = T('Copiada! É só colar no e-mail ou no LinkedIn.'); }
+  catch { $('#aviso').textContent = T('Não deu para copiar daqui. Meu e-mail: victorfiuza@icloud.com'); }
 });
 escrever();
 
@@ -81,7 +85,7 @@ escrever();
 const h1 = $('h1'), nome = h1.textContent;
 function preparar(ia) {
   h1.textContent = nome;
-  $('#trocar').textContent = ia ? 'Ver versão original' : 'Ver versão com IA';
+  $('#trocar').textContent = T(ia ? 'Ver versão original' : 'Ver versão com IA');
   // na versão com IA o GitHub vem primeiro e a original fica como segunda opção
   const github = $('.versao a');
   $('#trocar')[ia ? 'before' : 'after'](github);
@@ -156,23 +160,23 @@ const brinquedos = [
        const g = +alca.value, cheio = mais.getAttribute('aria-pressed') === 'true', dados = cheio ? muitos : poucos, f = treinar(dados, g), eT = erro(f, dados), eN = erro(f, novos);
        d.querySelector('.treino').innerHTML = bolinhas(dados, cheio ? 3.5 : 6);
        us[0].style.width = Math.min(100, eT / .55 * 100) + '%'; us[1].style.width = Math.min(100, eN / .55 * 100) + '%';
-       d.querySelector('strong').textContent = g < 3 ? 'Underfitting: nem aprendeu.' : g < 5 ? 'No ponto: aprendeu o padrão.' : cheio ? 'Com mais dados, decorar ficou difícil.' : 'Overfitting: decorou o treino.';
+       d.querySelector('strong').textContent = T(g < 3 ? 'Underfitting: nem aprendeu.' : g < 5 ? 'No ponto: aprendeu o padrão.' : cheio ? 'Com mais dados, decorar ficou difícil.' : 'Overfitting: decorou o treino.');
        d.querySelector('.modelo').dataset.caso = g < 3 ? 'pouco' : g < 5 || cheio ? 'bom' : 'demais';
        const novo = Array.from({ length: 121 }, (_, i) => f(-1 + i / 60)), de = ys, t0 = performance.now(); cancelAnimationFrame(anda);
        if (!de || calmo.matches) return desenhar(ys = novo);
        const passo = t => { const k = Math.min(1, Math.max(0, (t - t0) / 420)), e = 1 - (1 - k) ** 3; desenhar(ys = de.map((y, i) => y + (novo[i] - y) * e)); if (k < 1) anda = requestAnimationFrame(passo); }; anda = requestAnimationFrame(passo);
      }
      alca.addEventListener('input', mostrar);
-     mais.addEventListener('click', () => { const on = mais.getAttribute('aria-pressed') !== 'true'; mais.setAttribute('aria-pressed', on); mais.textContent = on ? 'Voltar a poucos dados' : 'Treinar com mais dados'; mostrar(); });
+     mais.addEventListener('click', () => { const on = mais.getAttribute('aria-pressed') !== 'true'; mais.setAttribute('aria-pressed', on); mais.textContent = T(on ? 'Voltar a poucos dados' : 'Treinar com mais dados'); mostrar(); });
      mostrar(); }],
   [`<p>Classe, objeto e método, com um exemplo que se comporta como o original. Dica: ele não programa sem café.</p>
     <div class="codigo">var victor = new Dev();<div aria-live="polite"></div><div class="botoes" style="min-height:0"><button>victor.TomarCafe()</button><button>victor.Codar()</button><button>victor.AbrirOPc()</button></div></div>`,
-   d => { const o = d.querySelector('[aria-live]'), b = d.querySelectorAll('button'), linhas = ['// clique em um método']; let cafe = 0, pc = false;
+   d => { const o = d.querySelector('[aria-live]'), b = d.querySelectorAll('button'), linhas = []; let cafe = 0, pc = false;
      const diz = t => { linhas.push(t); o.replaceChildren(...linhas.slice(-3).map(l => { const p = document.createElement('div'); p.style.cssText = 'min-height:0;margin:0'; p.textContent = l; return p; })); };
-     linhas.pop(); diz('// clique em um método');
-     b[0].addEventListener('click', () => diz(`cafés: ${++cafe}${cafe > 4 ? ' // tremendo' : ''}`));
-     b[1].addEventListener('click', () => diz(cafe ? (cafe--, 'compilou de primeira. suspeito.') : 'throw new SemCafeException();'));
-     b[2].addEventListener('click', () => { pc = !pc; diz(pc ? 'aberto, sem necessidade' : 'fechado. sobrou um parafuso.'); }); }],
+     diz(T('// clique em um método'));
+     b[0].addEventListener('click', () => diz(T('cafés: ') + ++cafe + (cafe > 4 ? T(' // tremendo') : '')));
+     b[1].addEventListener('click', () => diz(T(cafe ? (cafe--, 'compilou de primeira. suspeito.') : 'throw new SemCafeException();')));
+     b[2].addEventListener('click', () => { pc = !pc; diz(T(pc ? 'aberto, sem necessidade' : 'fechado. sobrou um parafuso.')); }); }],
   [`<p>Esta é a cifra de César: bonita, antiga e fácil de quebrar. Mude a chave e veja. Só não use na sua senha.</p>
     <div class="cifra"><output id="cifrado"></output><label>Mensagem<input type="text" id="recado" maxlength="26" value="hotel diablo" autocomplete="off" spellcheck="false"></label><label>Chave<input type="range" id="chave" min="0" max="25" value="13"></label></div>`,
    d => { const t = d.querySelector('#recado'), k = d.querySelector('#chave'), o = d.querySelector('output');
@@ -237,7 +241,7 @@ function moverFoto(t, dt) {
     const w = foto.clientWidth, h = foto.clientHeight, L = Math.max(w, h);
     if (scrollY < h) por(foto, L, (w - L) / 2, (h - L) * .22);
     const H = Math.max(w, v);
-    por(cenario, H, (w - H) * .55, v * .08);
+    if (naTela(cenario)) por(cenario, H, (w - H) * .55, v * .08);
   }
   tela.style.setProperty('--escuro', vivo.escuro);
   pares.forEach((p, i) => {
@@ -286,7 +290,7 @@ function rolar() {
   const menu = $('header');
   menu.classList.toggle('some', descendo && scrollY > v * .3 && !menu.classList.contains('aberto'));
   $('#voltar').classList.toggle('visivel', scrollY > v * .3);
-  $('.fim').style.setProperty('--sem-cor', limite((v * .55 - fim.top) / (v * .5)));
+  if (fim.top < v) $('.fim').style.setProperty('--sem-cor', limite((v * .55 - fim.top) / (v * .5)));
 
   const atual = $$('section').filter(s => s.getBoundingClientRect().top < v * .45).pop();
   $$('.navlist a').forEach(a => a.hash === '#' + atual.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
@@ -316,7 +320,7 @@ function paradas() {
 }
 let puxando = 0, gesto = false;
 function puxar() {
-  if (!ligada() || calmo.matches || trocando || puxando) return false;
+  if (!ligada() || calmo.matches || trocando || puxando || toque.matches) return false; // no toque, o encaixe é do CSS
   const [falta, limiar] = paradas().find(p => p[0] > 2) || [];
   if (!(falta < limiar)) return false;
   const de = scrollY, inicio = performance.now(), dura = 750 + 450 * falta / innerHeight;
@@ -400,12 +404,12 @@ function casaEArvores(t) {
 }
 // [segundos depois de ligar, o que o console escreve, quem entra]
 const roteiro = [[0, 'Iniciando o servidor...'], [.7, 'Carregando os mods... ok'], [1.7, 'Preparando o mundo...'], [3.3, 'Porta 25565 aberta'],
-  [4, 'victor entrou no jogo', 'victor', '#c48ce8', 5, 6], [4.7, 'amigo_1 entrou no jogo', 'amigo_1', '#ffb02e', 3, 7], [5.4, 'amigo_2 entrou no jogo', 'amigo_2', '#e5e5ea', 6, 7]];
+  [4, 'victor ' + T('entrou no jogo'), 'victor', '#c48ce8', 5, 6], [4.7, T('amigo_1') + ' ' + T('entrou no jogo'), T('amigo_1'), '#ffb02e', 3, 7], [5.4, T('amigo_2') + ' ' + T('entrou no jogo'), T('amigo_2'), '#e5e5ea', 6, 7]];
 function subirServidor(agora) {
   terreno(); gente = []; consola.innerHTML = ''; linhasDadas = 0; inicioServidor = agora;
   for (const b of blocos.values()) b.nasce = -9;
   casaEArvores(calmo.matches ? -9 : .7);
-  ligaServidor.textContent = 'Reiniciar o servidor';
+  ligaServidor.textContent = T('Reiniciar o servidor');
 }
 ligaServidor.addEventListener('click', () => { inicioMundo ||= .01; subirServidor(performance.now() / 1000); });
 function selo(t, a, b, d) {
@@ -433,8 +437,8 @@ const pontoEm = (tela, e) => { const r = tela.getBoundingClientRect(); return { 
 mundo.addEventListener('pointermove', e => { miraMundo = e.pointerType === 'mouse' ? pontoEm(mundo, e) : null; });
 mundo.addEventListener('pointerleave', () => miraMundo = null);
 mundo.addEventListener('click', e => { const alvo = acharBloco(pontoEm(mundo, e)); if (alvo) por(...alvo, 'seu', performance.now() / 1000 - (inicioServidor || inicioMundo)); });
-function ajustarTela(tela, c) {
-  const w = tela.clientWidth, h = tela.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
+function ajustarTela(tela, c, teto = leve ? 1.5 : 2) {
+  const w = tela.clientWidth, h = tela.clientHeight, d = Math.min(nitidez(teto), teto);
   if (tela.width !== Math.round(w * d) || tela.height !== Math.round(h * d)) { tela.width = Math.round(w * d); tela.height = Math.round(h * d); }
   c.setTransform(d, 0, 0, d, 0, 0);
   return [w, h, d];
@@ -447,7 +451,7 @@ function desenharMundo(agora, dt) {
   const t = agora - (inicioServidor || inicioMundo), parado = calmo.matches;
   while (inicioServidor && linhasDadas < roteiro.length && (parado || t >= roteiro[linhasDadas][0])) {
     const [, texto, nome, cor, x, y] = roteiro[linhasDadas++], linha = document.createElement('div');
-    linha.textContent = texto; if (nome) linha.className = 'entrou'; consola.append(linha);
+    linha.textContent = T(texto); if (nome) linha.className = 'entrou'; consola.append(linha);
     while (consola.children.length > (w > 760 ? 5 : 3)) consola.firstChild.remove();
     if (nome) gente.push({ nome, cor, x, y, deX: x, deY: y, paraX: x, paraY: y, k: 1, espera: .8 + gente.length * .5, nasce: parado ? -9 : t });
   }
@@ -497,6 +501,7 @@ function desenharMundo(agora, dt) {
 
 /* ---------- fora do código: uma volta com o volante ---------- */
 const pista = $('#pista'), pc = pista.getContext('2d'), eixo = $('#eixo');
+let placar = 0, tetoPista = leve ? 1.5 : 2, mediaPista = 16, esperaPista = 0;
 const carro = { x: 0, giro: 0, alvo: 0, vel: 0, dist: 0, mao: false, solto: 0 };
 // retas de verdade entre uma curva e outra: ondas fracas viram reta
 const curvaEm = d => { const c = Math.sin(d * .0008) * .75 + Math.sin(d * .0019 + 1.3) * .45; return Math.sign(c) * Math.max(0, Math.abs(c) - .45) * 1.5; };
@@ -513,7 +518,7 @@ $('.folga').addEventListener('pointermove', e => { const r = pista.getBoundingCl
 $('.folga').addEventListener('pointerleave', () => carro.mao = false);
 eixo.addEventListener('input', () => dirigir(eixo.value / 100));
 function desenharPista(agora, dt) {
-  const [w, h] = ajustarTela(pista, pc), largo = w > 760, texto = $('.folga .conto'), parado = calmo.matches;
+  const [w, h] = ajustarTela(pista, pc, tetoPista), largo = w > 760, texto = $('.folga .conto'), parado = calmo.matches;
   const curva = curvaEm(carro.dist + PERTO), fora = Math.abs(carro.x) > 1.02;
   // com o mouse fora da cena, ou sem tecla por um tempo, ele segue a pista sozinho
   if (carro.mao && document.activeElement === eixo && (carro.solto += dt) > 5) carro.mao = false;
@@ -524,7 +529,8 @@ function desenharPista(agora, dt) {
     carro.dist += carro.vel * dt * 3;
     carro.x = limite(carro.x + (carro.giro * 1.5 - curva * .45 * (curva * carro.x < 0 ? limite((.85 - Math.abs(carro.x)) / .4) : 1)) * dt * carro.vel / 210, -1.35, 1.35);
   }
-  $('#marcha').textContent = parado ? '' : Math.round(carro.vel) + ' km/h' + (fora ? ', na grama' : '');
+  const marcha = parado ? '' : Math.round(carro.vel) + ' km/h' + (fora ? T(', na grama') : '');
+  if (agora - placar > .2) { placar = agora; $('#marcha').textContent = marcha; } // trocar o texto a cada quadro refaz o layout
   const tremor = fora && !parado ? Math.sin(agora * 60) * 2.5 : 0;
   const hz = Math.round(Math.max(h * (largo ? .5 : .52), texto.offsetTop + texto.offsetHeight + (largo ? 24 : 80))), chao = h - hz;
   // céu, sol e serra
@@ -535,13 +541,26 @@ function desenharPista(agora, dt) {
   // a pista, faixa por faixa, do horizonte até o painel
   olharAdiante();
   const centro = p => w / 2 + desvioEm(PERTO / p) * w - carro.x * p * w * .5 + tremor * p, meia = p => (largo ? w * .46 : w * .8) * p + 2;
-  for (let y = 0; y < chao; y += 2) {
-    const p = (y + 1) / chao, z = PERTO / p + carro.dist, m = meia(p), c = centro(p), par = Math.floor(z / 110) % 2;
-    pc.fillStyle = par ? '#1a0d24' : '#211030'; pc.fillRect(0, hz + y, w, 2);
-    pc.fillStyle = par ? '#c48ce8' : '#fff'; pc.fillRect(c - m * 1.07, hz + y, m * 2.14, 2);
-    pc.fillStyle = par ? '#29292d' : '#2e2e33'; pc.fillRect(c - m, hz + y, m * 2, 2);
-    if (par) { pc.fillStyle = '#ffffffb0'; pc.fillRect(c - m * .345, hz + y, m * .025, 2); pc.fillRect(c + m * .32, hz + y, m * .025, 2); }
+  // um trecho da pista entre duas alturas; as faixas da mesma cor entram juntas em um desenho só
+  const trecho = (p1, p2, e, d) => {
+    const n = Math.max(1, Math.ceil((p2 - p1) * chao / 6)), pe = [], pd = [];
+    for (let i = 0; i <= n; i++) { const p = p1 + (p2 - p1) * i / n, c = centro(p), m = meia(p), y = hz + p * chao; pe.push([c + m * e, y]); pd.unshift([c + m * d, y]); }
+    [...pe, ...pd].forEach((q, i) => i ? pc.lineTo(...q) : pc.moveTo(...q)); pc.closePath();
+  };
+  const faixasPista = [];
+  for (let k = Math.floor((carro.dist + PERTO) / 110); ; k++) {
+    const p2 = Math.min(1, PERTO / Math.max(1, k * 110 - carro.dist)), p1 = PERTO / ((k + 1) * 110 - carro.dist);
+    if ((p2 - p1) * chao < 1) break;
+    if (k % 2) faixasPista.push([p1, p2]);
   }
+  const pintar = (cor, desenha) => { pc.fillStyle = cor; pc.beginPath(); desenha(); pc.fill(); }, emFaixas = (e, d) => () => faixasPista.forEach(([a, b]) => trecho(a, b, e, d));
+  pc.fillStyle = '#211030'; pc.fillRect(0, hz, w, chao);
+  pintar('#1a0d24', () => faixasPista.forEach(([a, b]) => pc.rect(0, hz + a * chao, w, (b - a) * chao)));
+  pintar('#fff', () => trecho(0.002, 1, -1.07, 1.07));
+  pintar('#c48ce8', emFaixas(-1.07, 1.07));
+  pintar('#2e2e33', () => trecho(0.002, 1, -1, 1));
+  pintar('#29292d', emFaixas(-1, 1));
+  pintar('#ffffffb0', () => { emFaixas(-.345, -.32)(); emFaixas(.32, .345)(); });
   for (let k = 9; k >= 0; k--) { // postes dos dois lados dão a sensação de velocidade
     const z = k * 420 + 420 - carro.dist % 420 + 120, p = PERTO / z; if (p > 1.25) continue;
     for (const s of [-1, 1]) { const x = centro(p) + s * meia(p) * 1.3, y = hz + chao * p, alto = chao * p * 1.25, g = Math.max(1, 9 * p); pc.fillStyle = '#4b2a5e'; pc.fillRect(x - g / 2, y - alto, g, alto); pc.fillStyle = '#ffd37a'; pc.fillRect(x - (s > 0 ? g * 4 : 0), y - alto, g * 4, g * 1.1); }
@@ -605,7 +624,7 @@ function focar(i) {
   if (i === camadaAtual) return;
   camadaAtual = i; camadaTempo = 0;
   botoesCamada.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-  $('.explica').textContent = camadas[i].fala;
+  $('.explica').textContent = T(camadas[i].fala);
   if (!calmo.matches) $('.explica').animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 350, easing: 'ease-out' });
 }
 focar(0);
@@ -617,10 +636,10 @@ function derrubar(i) {
   if (!n || n.caiu || n.nome) return;
   n.caiu = agoraRede || .01; ligarFios();
   pedidosNaRede.forEach(p => { if (p.caminho?.includes(i)) p.caminho = null; });
-  $('#estado').textContent = 'Caiu um. Os vizinhos já acharam outro caminho.';
+  $('#estado').textContent = T('Caiu um. Os vizinhos já acharam outro caminho.');
   clearTimeout(relogio);
   setTimeout(() => { n.caiu = 0; n.luz = 1; ligarFios(); }, 4200);
-  relogio = setTimeout(() => $('#estado').textContent = 'Voltou. Ninguém nem percebeu.', 4200);
+  relogio = setTimeout(() => $('#estado').textContent = T('Voltou. Ninguém nem percebeu.'), 4200);
 }
 const maisPerto = (x, y, raio) => pontos.map((p, i) => [Math.hypot((p.x - x) / (nos[i].nome ? 1.6 : 1), p.y - y), i]).filter(p => p[0] < raio && !nos[p[1]].caiu).sort((a, b) => a[0] - b[0])[0]?.[1];
 const ondeNaRede = e => { const r = rede.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
@@ -630,7 +649,7 @@ rede.addEventListener('click', e => { const p = ondeNaRede(e), i = maisPerto(p.x
 $('#derrubar').addEventListener('click', () => { const vivos = nos.map((n, i) => i).filter(i => nos[i].cam === 1 && !nos[i].nome && !nos[i].caiu); if (vivos.length > 22) derrubar(vivos[Math.floor(Math.random() * vivos.length)]); });
 function desenharRede(t, dt) {
   agoraRede = t;
-  const w = rede.clientWidth, h = rede.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
+  const w = rede.clientWidth, h = rede.clientHeight, d = nitidez(2);
   if (rede.width !== Math.round(w * d) || rede.height !== Math.round(h * d)) { rede.width = Math.round(w * d); rede.height = Math.round(h * d); }
   rc.setTransform(d, 0, 0, d, 0, 0); rc.clearRect(0, 0, w, h);
   if (camadaSozinha && montada > .9 && camadaAtual < 3 && (camadaTempo += dt) > 3) focar(camadaAtual + 1);
@@ -688,7 +707,7 @@ function desenharRede(t, dt) {
 const ROXO = '#c48ce8';
 const pedidos = { 40: ['Davi', 'Fone de ouvido', 'R$ 180'], 41: ['Você', 'Teclado mecânico', 'R$ 320'], 42: ['Carla', 'Placa de vídeo', 'R$ 2.400'], 43: ['Bruno', 'Controle de PS5', 'R$ 400'] };
 const precos = [52.1, 52.8, 52.4, 53.6, 54.1, 53.7, 54.6, 55.2, 54.9, 56], ERRADO = 6;
-const reais = n => n.toFixed(2).replace('.', ',');
+const reais = n => idioma === 'en' ? n.toFixed(2) : n.toFixed(2).replace('.', ',');
 const historias = [{
   titulo: 'Exemplo: trocar de plataforma sem parar',
   passos: ['Todas as mensagens usam a plataforma antiga.', 'A nova entra ao lado e começa com pouco.', 'O tráfego muda aos poucos, com tudo no ar.', 'Pronto: a antiga já pode ser desligada.'],
@@ -709,7 +728,7 @@ const cenasEmprego = historias.map((h, i) => {
   const li = $$('.empregos > li')[i], ano = li.querySelector('.ano').textContent;
   li.insertAdjacentHTML('beforeend', `<div class="cena-emprego">
     <div class="ano-grande" aria-hidden="true">${ano.slice(0, 4)}</div><div class="manchete"><small>${h.titulo}</small><strong aria-hidden="true"></strong></div>
-    <div class="passos">${h.passos.map((p, k) => `<button aria-label="Passo ${k + 1}: ${p}"></button>`).join('')}</div>
+    <div class="passos">${h.passos.map((p, k) => `<button aria-label="${T('Passo')} ${k + 1}: ${T(p)}"></button>`).join('')}</div>
     <div class="visual">${h.visual}</div><div class="controle">${h.controle}</div></div>`);
   li.querySelector('div').dataset.ano = ano;
   const el = li.querySelector('.cena-emprego'), q = s => el.querySelector(s), qq = s => [...el.querySelectorAll(s)];
@@ -717,7 +736,7 @@ const cenasEmprego = historias.map((h, i) => {
     if (passo === cena.passo) return;
     cena.passo = passo; cena.tempo = 0; el.dataset.passo = passo + 1;
     const m = q('.manchete strong');
-    m.textContent = h.passos[passo];
+    m.textContent = T(h.passos[passo]);
     if (!calmo.matches) m.animate([{ transform: 'translateY(16px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
     qq('.passos button').forEach((b, k) => { b.style.setProperty('--t', k < passo || !cena.sozinha && k === passo || passo === 3 ? 1 : 0); k === passo ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); });
     cena.mudar(passo);
@@ -747,7 +766,7 @@ function andar(cena, s) {
   s.mudar = p => { alvo = [0, .1, .6, 1][p]; mostrar(); };
   const caixa = (x, y, w, h, cor, r = 16) => { c.fillStyle = cor; c.beginPath(); c.roundRect(x - w / 2, y - h / 2, w, h, r); c.fill(); };
   s.desenhar = (t, dt) => {
-    const w = tela.clientWidth, h = tela.clientHeight, d = Math.min(devicePixelRatio || 1, 2), fonte = getComputedStyle(document.body).fontFamily;
+    const w = tela.clientWidth, h = tela.clientHeight, d = nitidez(2), fonte = getComputedStyle(document.body).fontFamily;
     if (tela.width !== Math.round(w * d) || tela.height !== Math.round(h * d)) { tela.width = Math.round(w * d); tela.height = Math.round(h * d); }
     c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, w, h); c.textAlign = 'center'; c.textBaseline = 'middle';
     parte = calmo.matches ? alvo : parte + Math.sign(alvo - parte) * Math.min(Math.abs(alvo - parte), dt * .7);
@@ -766,15 +785,15 @@ function andar(cena, s) {
       caixa(x, y, 20, 14, u >= .5 && m.novo ? ROXO : '#fff', 4);
     }
     c.font = `600 ${largo ? 18 : 15}px ${fonte}`;
-    ['Site', 'App', 'API'].forEach((n, i) => { caixa(...apps[i], aw, largo ? 52 : 44, '#2c2c30', 12); c.fillStyle = '#fff'; c.fillText(n, ...apps[i]); });
-    caixa(...meio, mw, largo ? 64 : 52, '#fff'); c.fillStyle = '#0c0c0d'; c.fillText('Integração', ...meio);
+    ['Site', 'App', 'API'].forEach((n, i) => { caixa(...apps[i], aw, largo ? 52 : 44, '#2c2c30', 12); c.fillStyle = '#fff'; c.fillText(T(n), ...apps[i]); });
+    caixa(...meio, mw, largo ? 64 : 52, '#fff'); c.fillStyle = '#0c0c0d'; c.fillText(T('Integração'), ...meio);
     destinos.forEach(([x, y], i) => {
       const forca = i ? parte : 1 - parte, viva = forca > .005;
       caixa(x, y, pw, ph, i ? (viva ? '#5f1d80' : '#1b1b1d') : (viva ? '#3a3a3d' : '#1b1b1d'));
       c.strokeStyle = viva ? (i ? ROXO : '#d2d2d7') : '#6e6e73'; c.lineWidth = 2; c.setLineDash(viva ? [] : [7, 6]); c.stroke(); c.setLineDash([]);
       c.fillStyle = viva ? '#fff' : '#a1a1a6';
       c.font = `700 ${largo ? 38 : 26}px ${fonte}`; c.fillText(Math.round(forca * 100) + '%', x, y + ph * .14);
-      c.font = `600 ${largo ? 18 : 15}px ${fonte}`; c.fillText(i ? 'Nova' : 'Antiga', x, y - ph * .26);
+      c.font = `600 ${largo ? 18 : 15}px ${fonte}`; c.fillText(T(i ? 'Nova' : 'Antiga'), x, y - ph * .26);
     });
   };
 }
@@ -784,15 +803,15 @@ function andar(cena, s) {
   const s = cenasEmprego[1], confere = s.q('input'), [menos, mais] = s.qq('.numero button');
   let id = 41, testando = false;
   const mostrar = () => {
-    const [dono, item, valor] = pedidos[id], meu = id === 41, negado = !meu && confere.checked;
+    const [dono, item, valor] = pedidos[id].map(T), meu = id === 41, negado = !meu && confere.checked;
     s.el.dataset.estado = testando ? 'testando' : meu ? 'normal' : negado ? 'negado' : 'vazou';
     s.q('.endereco b').textContent = id; s.q('.numero output').textContent = id;
     const [status, titulo, detalhe, selo] = [s.q('.pagina small'), s.q('.pagina strong'), s.q('.pagina span'), s.q('.pagina em')];
-    status.textContent = 'Pedido ' + id;
-    titulo.textContent = negado ? 'Acesso negado' : item;
-    detalhe.textContent = negado ? 'Este pedido não é seu.' : `${meu ? 'Seu pedido' : 'Pedido de ' + dono}, ${valor}`;
-    selo.textContent = negado ? '403: a API barrou' : meu ? '200: é o dono' : '200: vazou dado de outra pessoa';
-    if (testando) { titulo.textContent = 'E se eu trocar?'; detalhe.textContent = 'O 41 virou 42. O que a API responde?'; selo.textContent = 'Testando'; }
+    status.textContent = T('Pedido') + ' ' + id;
+    titulo.textContent = negado ? T('Acesso negado') : item;
+    detalhe.textContent = negado ? T('Este pedido não é seu.') : `${meu ? T('Seu pedido') : T('Pedido de {}').replace('{}', dono)}, ${valor}`;
+    selo.textContent = T(negado ? '403: a API barrou' : meu ? '200: é o dono' : '200: vazou dado de outra pessoa');
+    if (testando) { titulo.textContent = T('E se eu trocar?'); detalhe.textContent = T('O 41 virou 42. O que a API responde?'); selo.textContent = T('Testando'); }
     menos.disabled = id === 40; mais.disabled = id === 43;
   };
   menos.addEventListener('click', () => { testando = false; id = Math.max(40, id - 1); mostrar(); });
@@ -808,7 +827,7 @@ function andar(cena, s) {
     const a = i ? precos[i - 1] : 51.4, barra = (x, y) => `--b:${alt(Math.min(x, y))}%;--h:${Math.max(1.5, Math.abs(alt(x) - alt(y)))}%`;
     return `<div class="vela ${f >= a ? 'sobe' : ''} ${i === ERRADO ? 'errada' : ''}" data-i="${i}"><b style="${barra(a, f)}"></b>${i === ERRADO ? `<b class="troca" style="${barra(a, 45.6)}"></b>` : ''}</div>`;
   }).join('');
-  s.q('.logs').innerHTML = precos.map((f, i) => `<button data-i="${i}" class="${i === ERRADO ? 'errada' : ''}" style="--i:${i}"><span>10:${String(i + 1).padStart(2, '0')}</span><span>${i === ERRADO ? `<s>45,60</s><ins>54,60</ins>` : reais(f)}</span></button>`).join('');
+  s.q('.logs').innerHTML = precos.map((f, i) => `<button data-i="${i}" class="${i === ERRADO ? 'errada' : ''}" style="--i:${i}"><span>10:${String(i + 1).padStart(2, '0')}</span><span>${i === ERRADO ? `<s>${reais(45.6)}</s><ins>${reais(54.6)}</ins>` : reais(f)}</span></button>`).join('');
   const marcar = e => { const i = e.target.closest('[data-i]')?.dataset.i; s.qq('[data-i]').forEach(x => x.classList.toggle('marcada', x.dataset.i === i)); };
   s.q('.investiga').addEventListener('pointerover', marcar);
   s.q('.investiga').addEventListener('click', marcar);
@@ -819,15 +838,17 @@ function andar(cena, s) {
   s.q('.grafico').addEventListener('click', e => {
     const i = e.target.closest('.vela')?.dataset.i;
     if (s.passo || i === undefined) return;
-    +i === ERRADO ? s.ir(1) : dica.textContent = 'Esse está normal. Procure o que destoa.';
+    +i === ERRADO ? s.ir(1) : dica.textContent = T('Esse está normal. Procure o que destoa.');
   });
-  s.mudar = p => dica.textContent = p ? 'Cada candle tem a sua linha no log. Toque em um para ver o par.' : 'Ache o preço estranho e toque nele.';
+  s.mudar = p => dica.textContent = T(p ? 'Cada candle tem a sua linha no log. Toque em um para ver o par.' : 'Ache o preço estranho e toque nele.');
 }
 
 cenasEmprego.forEach(s => s.ir(0));
 
 /* ---------- camiseta 3D do VestAI (GLSL) ---------- */
 const SHADER = `precision highp float;
+#define PASSOS ${leve ? 60 : 110}
+#define SOMBRA ${leve ? 10 : 22}
 uniform float F0,F1,FM,H;uniform vec2 rot,C;uniform vec3 bg;
 mat2 r2(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
 float seg(vec2 p,vec2 a,vec2 b){vec2 q=p-a,d=b-a;return length(q-d*clamp(dot(q,d)/dot(d,d),0.,1.));}
@@ -868,7 +889,7 @@ vec3 env(vec3 d,vec3 bg){
   float c=smoothstep(.1,.0,abs(d.y-.93));
   return bg*.9*(.6+d.y*.5)+vec3(2.6)*a+vec3(1.7)*b+vec3(.7)*c;
 }
-float shad(vec3 o,vec3 l){float r=1.,t=.04;for(int i=0;i<22;i++){float h=map(o+l*t);r=min(r,7.*h/t);t+=clamp(h,.04,.2);if(r<.01||t>3.2)break;}return clamp(r,0.,1.);}
+float shad(vec3 o,vec3 l){float r=1.,t=.04;for(int i=0;i<SOMBRA;i++){float h=map(o+l*t);r=min(r,7.*h/t);t+=clamp(h,.04,.2);if(r<.01||t>3.2)break;}return clamp(r,0.,1.);}
 vec3 lit(vec3 p,vec3 rd,vec3 bg,bool full){
   vec3 n=nor(p),q=loc(p);
   vec4 m=mat(q);
@@ -888,7 +909,7 @@ void main(){
   float b=dot(ro,rd),h=b*b-dot(ro,ro)+3.06;
   if(h<0.){gl_FragColor=vec4(0.);return;}
   h=sqrt(h);float t=-b-h,e=-b+h,near=1e3,tn=t;bool hit=false;
-  for(int i=0;i<110;i++){
+  for(int i=0;i<PASSOS;i++){
     float s=map(ro+rd*t);
     if(s/t<near){near=s/t;tn=t;}
     if(s<.0012){hit=true;tn=t;break;}
@@ -902,25 +923,32 @@ void main(){
 }
 `;
 const cv = $('#camisa');
-let gl, U = {}, falhou = false, escala = Math.min(devicePixelRatio || 1, 1.6), lento = 0;
+let gl, U = {}, falhou = false, programa = null, pronto = false, paralelo = null, escala = Math.min(devicePixelRatio || 1, leve ? 1.1 : 1.6), media = 16, espera = 0;
 let rx = -.35, ry = .08, vx = 0, pega = null, f0 = 1, f1 = 1, fm = 1;
-function iniciar() {
-  if (gl || falhou) return !falhou;
+// a compilação começa antes de a camiseta aparecer e corre em paralelo, para a rolagem não travar
+function compilar() {
+  if (gl || falhou) return;
   gl = cv.getContext('webgl', { alpha: true, antialias: false });
-  if (!gl) return !(falhou = true);
-  const p = gl.createProgram();
+  if (!gl) return void (falhou = true);
+  paralelo = gl.getExtension('KHR_parallel_shader_compile');
+  const p = programa = gl.createProgram();
   for (const [tipo, codigo] of [[gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'], [gl.FRAGMENT_SHADER, SHADER]]) {
     const s = gl.createShader(tipo); gl.shaderSource(s, codigo); gl.compileShader(s); gl.attachShader(p, s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s));
   }
   gl.linkProgram(p);
-  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return !(falhou = true);
+}
+function iniciar() {
+  if (pronto || falhou) return pronto;
+  compilar();
+  const p = programa;
+  if (falhou || paralelo && !gl.getProgramParameter(p, paralelo.COMPLETION_STATUS_KHR)) return false;
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { console.error(gl.getProgramInfoLog(p)); return !(falhou = true); }
   gl.useProgram(p);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const a = gl.getAttribLocation(p, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
   for (const n of ['F0', 'F1', 'FM', 'H', 'rot', 'C', 'bg']) U[n] = gl.getUniformLocation(p, n);
-  return true;
+  return pronto = true;
 }
 function desenharCamisa(t, dt) {
   if (!iniciar()) return;
@@ -959,26 +987,40 @@ cv.addEventListener('dragstart', e => e.preventDefault());
 $('.vestai').draggable = false;
 
 /* ---------- um relógio só, e só para o que está na tela ---------- */
-let raf = 0, antes = 0;
-const naTela = e => { const r = e.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+let raf = 0, antes = 0, antesCena = 0;
+const visiveis = new Set(), naTela = e => visiveis.has(e);
+const olheiro = new IntersectionObserver(l => l.forEach(e => visiveis[e.isIntersecting ? 'add' : 'delete'](e.target)));
+[rede, mundo, pista, cv, foto, cenario, cenasEmprego[0].q('canvas'), ...cenasEmprego.map(s => s.el)].forEach(e => olheiro.observe(e));
+new IntersectionObserver((l, o) => l.some(e => e.isIntersecting) && ligada() && (compilar(), o.disconnect()), { rootMargin: '200% 0px' }).observe(cv);
 function quadro(agora) {
   raf = requestAnimationFrame(quadro);
-  const ms = agora - antes, dt = Math.min(ms, 50) / 1000; antes = agora;
+  // tela de 120 Hz não precisa do dobro do trabalho no celular
+  if (leve && agora - antes < 12) return;
+  const ms = agora - antes, dtFoto = Math.min(ms, 50) / 1000; antes = agora;
+  if (naTela(foto) || naTela(cenario)) moverFoto(agora / 1000, dtFoto);
+  if (naTela(pista)) {
+    if (ms < 900) mediaPista += (ms - mediaPista) * .1;
+    if (++esperaPista > 20 && mediaPista > 24 && tetoPista > .8) { tetoPista *= .75; esperaPista = 0; mediaPista = 16; }
+    desenharPista(agora / 1000, dtFoto);
+  }
+  if (naTela(cv) && pronto && ms < 900) { // se a camiseta pesar, ela perde nitidez, não fluidez
+    media += (ms - media) * .1;
+    if (++espera > 20 && media > 24 && escala > .45) { escala *= .75; espera = 0; media = 16; }
+  }
+  // o resto se move devagar: no celular, 30 quadros por segundo bastam
+  if (leve && agora - antesCena < 30) return;
+  const dt = Math.min(agora - antesCena, 50) / 1000, passou = Math.min(agora - antesCena, 250) / 1000; antesCena = agora;
   if (naTela(rede)) desenharRede(agora / 1000, dt);
   if (naTela(mundo)) desenharMundo(agora / 1000, dt);
-  if (naTela(pista)) desenharPista(agora / 1000, dt);
-  cenasEmprego.forEach(s => andar(s, Math.min(ms, 250) / 1000));
-  moverFoto(agora / 1000, dt);
+  cenasEmprego.forEach(s => naTela(s.el) && andar(s, passou));
   if (naTela(cenasEmprego[0].q('canvas'))) cenasEmprego[0].desenhar(agora / 1000, dt);
-  if (naTela(cv)) {
-    lento = ms > 30 && ms < 900 ? lento + 1 : Math.max(0, lento - 1);
-    if (lento > 14 && escala > .5) { escala *= .8; lento = 0; }
-    desenharCamisa(agora / 1000, dt);
-  }
+  if (naTela(cv)) desenharCamisa(agora / 1000, dt);
 }
 function ligar() { antes = performance.now(); if (!raf) quadro(antes); }
 function desligar() { cancelAnimationFrame(raf); raf = 0; }
 document.addEventListener('visibilitychange', () => document.hidden ? desligar() : ligada() && ligar());
+
+traduzir(document.body);
 
 // a página já abre na versão com IA
 if (ligada()) {
