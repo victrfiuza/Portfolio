@@ -27,12 +27,13 @@ Fiz a versão original antes da IA, com HTML, CSS e um pouco de JavaScript. Depo
 
 ## O que dá para fazer na versão com IA
 
-| | |
+| Colocar blocos no mundo que lembra como comecei a programar | Derrubar um serviço na rede de tecnologias com que trabalho |
 |:---:|:---:|
 | <img src="img/readme/minecraft.jpg" alt="Ilha de blocos no estilo do Minecraft"> | <img src="img/readme/rede.jpg" alt="Rede de tecnologias ligadas entre si"> |
-| **Colocar blocos** no mundo que lembra como comecei a programar | **Derrubar um serviço** na rede de tecnologias com que trabalho |
+
+| Girar a camiseta 3D do VestAI, meu TCC, e trocar a estampa | Dirigir ao pôr do sol, porque também jogo corrida no volante |
+|:---:|:---:|
 | <img src="img/readme/vestai.jpg" alt="Camiseta em 3D na frente do nome VestAI"> | <img src="img/readme/corrida.jpg" alt="Pista de corrida vista de trás do volante"> |
-| **Girar a camiseta 3D** do VestAI, meu TCC, e trocar a estampa | **Dirigir** ao pôr do sol, porque também jogo corrida no volante |
 
 ## Como fiz
 
