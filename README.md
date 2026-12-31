@@ -10,6 +10,7 @@ Um site, duas versões: a original, feita antes da IA em HTML, CSS e JavaScript,
 | `style.css`, `script.js` | Versão original |
 | `idiomas.js` | Textos em inglês e espanhol, para as duas versões. O português fica no `index.html` e no `ia.js` |
 | `img/icone.svg` | Ícone da aba do navegador |
+| `img/cartao.jpg` | Imagem que aparece ao compartilhar o link |
 | `img/fundo.jpg` | Fundo da foto, sem o Victor, para a versão com IA mover em camadas |
 | `img/recorte.webp` | O Victor e a mesa, sem o fundo, para a mesma cena |
 | `ia.css`, `ia.js` | Versão com IA: transição, nome por trás da foto, mundo de blocos, rede de microsserviços, histórias dos empregos, camiseta 3D, corrida |
